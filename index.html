@@ -8,10 +8,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
 <style>
+:root{--bg:#fffdf6;--ink:#0d2a66;--soft:#4a5b85;--blue:#0d2a66;--yel:#ffd23f;--grn:#0a7a43;--card:#fff;--line:#e4e0d0;--ok:#0a7a43;--bad:#c0262d;--tint:#fff4c4}
+@supports (color:light-dark(#000,#fff)){
 :root{color-scheme:light dark;
 --bg:light-dark(#fffdf6,#0b1a33);--ink:light-dark(#0d2a66,#eef3ff);--soft:light-dark(#4a5b85,#a9b7d8);
 --blue:light-dark(#0d2a66,#16336f);--yel:light-dark(#ffd23f,#ffd23f);--grn:light-dark(#0a7a43,#3fd18a);
---card:light-dark(#ffffff,#122650);--line:light-dark(#e4e0d0,#253f75);--ok:light-dark(#0a7a43,#3fd18a);--bad:light-dark(#c0262d,#ff7a7f);--tint:light-dark(#fff4c4,#1b3366)}
+--card:light-dark(#ffffff,#122650);--line:light-dark(#e4e0d0,#253f75);--ok:light-dark(#0a7a43,#3fd18a);--bad:light-dark(#c0262d,#ff7a7f);--tint:light-dark(#fff4c4,#1b3366)}}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -107,6 +109,60 @@ footer{padding:16px 0 30px;color:var(--soft);font-size:13px}
 .ph{font-size:20px;margin:22px 0 8px}
 @media(max-width:720px){.top{grid-template-columns:1fr}.scene{max-width:340px}}
 @media(max-width:720px){.hero{grid-template-columns:1fr}.hero img{max-height:170px;object-fit:cover}.oral{grid-template-columns:1fr}}
+/* interfaz */
+.days{position:sticky;top:0;z-index:5;box-shadow:0 2px 10px #0d2a6622}
+.day{border-radius:14px;transition:transform .15s,background .15s}
+.day:hover{transform:translateY(-2px)}
+main{padding-top:30px}
+.kick{display:inline-block;background:var(--tint);color:var(--ink);border-radius:999px;padding:4px 12px;font-size:14px}
+.top h2{margin-top:8px}
+.book{border-left:5px solid var(--grn);border-radius:0 14px 14px 0}
+.tabs{border:0;background:var(--tint);padding:6px;border-radius:16px;gap:4px;flex-wrap:wrap;overflow:visible}
+.tab{border:0;border-radius:12px;margin:0;color:var(--ink);flex:1 1 auto;text-align:center}
+.tab[aria-selected=true]{background:var(--grn);color:#fff;box-shadow:0 2px 8px #0a7a4344}
+.btn{border-radius:999px;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 3px 10px #0d2a6622}
+.fc{box-shadow:0 3px 12px #0d2a6614;transition:transform .15s,box-shadow .15s,background .2s,border-color .2s;cursor:pointer}
+.fc:hover{transform:translateY(-3px);box-shadow:0 8px 20px #0d2a6626}
+.fc .es{opacity:0;transition:opacity .2s}.fc.flip .es{opacity:1}
+.q{box-shadow:0 2px 8px #0d2a660f;transition:border-color .2s,background .2s}
+.q.ok{background:color-mix(in srgb,var(--ok) 7%,var(--card))}.q.bad{background:color-mix(in srgb,var(--bad) 7%,var(--card))}
+.gpc,.site{box-shadow:0 2px 8px #0d2a660f}
+.score{background:var(--tint);border-radius:12px;padding:10px 14px;display:inline-block}
+.score:empty{display:none}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:30px;padding-top:18px;border-top:2px solid var(--line)}
+.pager .btn{max-width:48%}
+.gram table,.oral table{border-radius:12px;overflow:hidden}
+/* celular */
+@media(max-width:600px){
+ .wrap{padding:0 14px}
+ .hero{padding-top:18px;gap:14px}
+ .hero p{font-size:15px}
+ .prog{margin:12px 0 16px}
+ main{padding-top:20px}
+ .top{gap:12px}
+ .top h2{font-size:26px}
+ .scene{max-width:240px;margin:0 auto}
+ .tab{padding:8px 10px;font-size:14px;min-height:40px}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .fc{min-height:150px;padding:12px 8px 10px}
+ .fc .pic{font-size:42px}.fc .pic.t{font-size:28px}
+ .fc .pt{font-size:15px}.fc .es{font-size:14px}
+ .fc .say{width:36px;height:36px;font-size:16px}
+ .gram table,.oral table{display:block;overflow-x:auto;border-radius:10px}
+ th,td{padding:6px 8px;font-size:14px}
+ .q{padding:12px}
+ .q label{display:block}
+ .q input{display:block;width:100%;margin:8px 0 0}
+ .prow{align-items:flex-start}
+ .pk{font-size:44px}
+ .opt{flex:1 1 calc(50% - 8px)}
+ .timer .t{font-size:44px}
+ .vbar{font-size:13px}.vbar select{flex:1 1 100%}
+ .day{min-width:58px;padding:6px 8px}
+ .gp{grid-template-columns:1fr}
+ .sites{padding:24px 0 30px}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -341,7 +397,8 @@ function renderMain(){
  $("main").innerHTML=`<div class="top"><div><div class="kick">Sesión ${n+1} · ${s.d} de enero · ${s.lic}</div><h2>${s.t}</h2>
  <label class="chk"><input type="checkbox" id="doneBox" ${done[n]?"checked":""}> Sesión completada</label>${vbar()}</div><div class="scene">${SC[s.lic]}</div></div>
  <p class="book"><b>En el libro:</b> ${s.book}</p>
- <div class="tabs" role="tablist">${tabs.map(([k,l])=>`<button class="tab" role="tab" aria-selected="${st.tab===k}" data-tab="${k}">${l}</button>`).join("")}</div>${body}`;
+ <div class="tabs" role="tablist">${tabs.map(([k,l])=>`<button class="tab" role="tab" aria-selected="${st.tab===k}" data-tab="${k}">${l}</button>`).join("")}</div>${body}
+ <div class="pager">${n>0?`<button class="btn" data-go="${n-1}">← Sesión ${n}</button>`:"<span></span>"}${n<14?`<button class="btn main" data-go="${n+1}">Sesión ${n+2} →</button>`:"<span></span>"}</div>`;
 }
 let left=300,run=null;
 const fmt=t=>`${Math.floor(t/60)}:${String(t%60).padStart(2,"0")}`;
@@ -399,6 +456,7 @@ document.addEventListener("click",ev=>{
  const t=ev.target.closest("button,[data-fc]");if(!t)return;
  if(t.dataset.say!==undefined&&t.dataset.say){ev.stopPropagation();say(t.dataset.say);return}
  if(t.dataset.i){go(+t.dataset.i);return}
+ if(t.dataset.go!==undefined){go(+t.dataset.go);window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});document.querySelector('.day[aria-pressed=true]')?.scrollIntoView({block:"nearest",inline:"center"});return}
  if(t.dataset.tab){st.tab=t.dataset.tab;for(const k in built)delete built[k];renderMain();snap();return}
  if(t.dataset.fc!==undefined){t.classList.toggle("flip");return}
  if(t.dataset.q){pick(t.dataset.q,+t.dataset.j);return}
