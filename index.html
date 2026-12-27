@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Portugués en 15 tardes</title>
+<title>Portugués en 15 días</title>
 <meta name="claude:search" content="Página interactiva para estudiar portugués de Brasil, nivel inicial, en 15 sesiones de una hora del 4 al 18 de enero. Cada sesión tiene tarjetas de vocabulario con imágenes y audio, gramática explicada en español, ejercicios con imágenes que se corrigen al momento, frases para ordenar y un temporizador para practicar en voz alta. Parecida a una app de idiomas o a un cuaderno de estudio, con colores verde, amarillo y azul.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
@@ -23,7 +23,7 @@ header{background:var(--blue);color:#fff}
 .hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:center;padding:26px 0 0}
 .hero h1{font-size:clamp(32px,6vw,50px);color:#fff}
 .hero p{margin:10px 0 0;color:#dbe4ff;max-width:60ch}
-.hero svg{width:100%;height:auto;display:block}
+.hero img{width:100%;height:auto;display:block}
 .prog{display:flex;align-items:center;gap:12px;margin:18px 0 22px;color:#dbe4ff;font-size:14px}
 .bar{flex:1;max-width:320px;height:10px;background:#ffffff33;border-radius:9px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--yel);width:0}
@@ -106,7 +106,7 @@ footer{padding:16px 0 30px;color:var(--soft);font-size:13px}
 .built{min-height:48px;border:2px dashed var(--line);border-radius:10px;padding:8px 12px;margin-top:8px;font:600 17px Rubik,sans-serif}
 .ph{font-size:20px;margin:22px 0 8px}
 @media(max-width:720px){.top{grid-template-columns:1fr}.scene{max-width:340px}}
-@media(max-width:720px){.hero{grid-template-columns:1fr}.hero svg{max-height:170px}.oral{grid-template-columns:1fr}}
+@media(max-width:720px){.hero{grid-template-columns:1fr}.hero img{max-height:170px;object-fit:cover}.oral{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -115,33 +115,21 @@ footer{padding:16px 0 30px;color:var(--soft);font-size:13px}
  <div class="wrap hero">
   <div>
    <h1>Portugués en 15 tardes</h1>
-   <p>Del lunes 4 al lunes 18 de enero, de 6 a 7 p. m., con Novo Avenida Brasil 1. Toca una tarjeta para ver su significado, escucha la pronunciación, practica con imágenes y corrige tus ejercicios al momento.</p>
+   <p>En tan solo 15 dias aprende Portugues básico con Novo Avenida Brasil 1. Toca una tarjeta para ver su significado, escucha la pronunciación, practica con imágenes y corrige tus ejercicios al momento.</p>
    <div class="prog"><span id="progTxt">0 de 15 sesiones</span><div class="bar"><i id="progBar"></i></div></div>
   </div>
-  <svg viewBox="0 0 520 230" role="img" aria-label="Ilustración de la bahía de Río de Janeiro con el Pan de Azúcar al atardecer">
-   <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f4a9e"/><stop offset="1" stop-color="#ffb347"/></linearGradient></defs>
-   <rect width="520" height="230" rx="18" fill="url(#sky)"/>
-   <circle cx="400" cy="120" r="38" fill="#ffd23f"/>
-   <path d="M0 175 C60 120 90 70 130 72 C165 74 175 140 215 150 C240 120 255 60 300 58 C340 56 352 130 380 160 L520 168 L520 230 L0 230Z" fill="#0a5a34"/>
-   <path d="M215 150 C240 120 255 60 300 58 C340 56 352 130 380 160Z" fill="#0d6b3e"/>
-   <path d="M130 72 L300 58" stroke="#fff" stroke-width="1.5" stroke-dasharray="4 4"/>
-   <rect x="208" y="62" width="14" height="10" rx="2" fill="#fff"/>
-   <path d="M0 190 Q130 178 260 190 T520 188 L520 230 L0 230Z" fill="#0d2a66"/>
-   <path d="M30 205 Q60 200 90 205 M170 212 Q200 207 230 212 M330 206 Q360 201 390 206" stroke="#6f9bff" stroke-width="2" fill="none"/>
-   <g fill="#fff"><path d="M440 196 l26 0 -6 8 -16 0z"/><path d="M452 196 l0 -22 12 18z"/></g>
-  </svg>
+  <img src="rio-de-janeiro.jpeg" alt="Vista de Río de Janeiro desde el Cristo Redentor, con el Pan de Azúcar y la bahía">
  </div>
 </header>
 <nav class="days" aria-label="Sesiones"><div class="wrap row" id="days"></div></nav>
 <main class="wrap" id="main"></main>
 <section class="sites" id="sitios">
  <div class="wrap">
-  <h2>Sitios gratis para practicar</h2>
-  <p>Los revisé en sus propias páginas el 26 de diciembre de 2026. Todos enseñan portugués de Brasil.</p>
+  <h2>Sitios gratis para practicar el idioma</h2>
   <div class="grid" id="sitesGrid"></div>
  </div>
 </section>
-<footer class="wrap">Hecho por Diana Alarcon. Material propio para acompañar Novo Avenida Brasil 1 (2.ª ed.); no copia textos del libro. El audio usa la voz en portugués de tu navegador; en Microsoft Edge hay voces naturales.</footer>
+<footer class="wrap">Material propio para acompañar Novo Avenida Brasil 1 (2.ª ed.); no copia textos del libro. Todos los derechos reservados.</footer>
 
 <script>
 {
